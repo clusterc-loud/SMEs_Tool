@@ -23,7 +23,8 @@ API.interceptors.request.use(
 API.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
+    const isDemo = process.env.REACT_APP_DEMO === 'true';
+    if (!isDemo && error.response?.status === 401) {
       window.__STEADY_TOKEN__ = null;
       window.location.href = '/login';
     }

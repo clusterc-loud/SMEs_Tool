@@ -5,6 +5,8 @@ import { Building2, Phone, Globe, Lock, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import API from '../api/axios';
 
+const DEMO_MODE = process.env.REACT_APP_DEMO === 'true';
+
 const LANGUAGES = [
   { value: 'en', label: 'English' },
   { value: 'hi', label: 'Hindi' },
@@ -17,16 +19,17 @@ export default function Register() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    business_name: '',
-    phone_number: '',
+    business_name: DEMO_MODE ? 'Ravi Enterprises' : '',
+    phone_number: DEMO_MODE ? '9999999999' : '',
     preferred_language: 'en',
-    pin: '',
-    confirm_pin: '',
+    pin: DEMO_MODE ? '1234' : '',
+    confirm_pin: DEMO_MODE ? '1234' : '',
   });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
   const validate = () => {
+    if (DEMO_MODE) return true;
     const errs = {};
     if (!formData.business_name.trim()) errs.business_name = 'Business name is required';
     if (!formData.phone_number.trim()) errs.phone_number = 'Phone number is required';
@@ -43,6 +46,16 @@ export default function Register() {
     if (!validate()) return;
 
     setLoading(true);
+
+    if (DEMO_MODE) {
+      await new Promise((r) => setTimeout(r, 600));
+      login('demo-token');
+      toast.success('Account created! (demo)');
+      navigate('/dashboard');
+      setLoading(false);
+      return;
+    }
+
     try {
       const res = await API.post('/auth/register', {
         business_name: formData.business_name.trim(),

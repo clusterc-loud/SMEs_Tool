@@ -9,6 +9,9 @@ import Dashboard from './pages/Dashboard';
 import Invoices from './pages/Invoices';
 import Bridge from './pages/Bridge';
 import Chatbot from './pages/Chatbot';
+import Orders from './pages/Orders';
+import Analytics from './pages/Analytics';
+import Settings from './pages/Settings';
 import './App.css';
 
 /* ── Protected Route wrapper ── */
@@ -41,13 +44,12 @@ function AppRoutes() {
         }
       >
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/orders" element={<Orders />} />
         <Route path="/invoices" element={<Invoices />} />
         <Route path="/bridge" element={<Bridge />} />
         <Route path="/chatbot" element={<Chatbot />} />
-        {/* Placeholder routes for future phases */}
-        <Route path="/orders" element={<Dashboard />} />
-        <Route path="/analytics" element={<Dashboard />} />
-        <Route path="/settings" element={<Dashboard />} />
+        <Route path="/analytics" element={<Analytics />} />
+        <Route path="/settings" element={<Settings />} />
       </Route>
 
       {/* Default redirect */}

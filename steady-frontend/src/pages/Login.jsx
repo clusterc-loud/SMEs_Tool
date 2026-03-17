@@ -5,14 +5,20 @@ import { Phone, Lock, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import API from '../api/axios';
 
+const DEMO_MODE = process.env.REACT_APP_DEMO === 'true';
+
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({ phone_number: '', pin: '' });
+  const [formData, setFormData] = useState({
+    phone_number: DEMO_MODE ? '9999999999' : '',
+    pin: DEMO_MODE ? '1234' : '',
+  });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
   const validate = () => {
+    if (DEMO_MODE) return true;
     const errs = {};
     if (!formData.phone_number.trim()) errs.phone_number = 'Phone number is required';
     else if (!/^\d{10}$/.test(formData.phone_number.trim())) errs.phone_number = 'Enter a valid 10-digit phone number';
@@ -27,6 +33,16 @@ export default function Login() {
     if (!validate()) return;
 
     setLoading(true);
+
+    if (DEMO_MODE) {
+      await new Promise((r) => setTimeout(r, 600));
+      login('demo-token');
+      toast.success('Welcome back! (demo)');
+      navigate('/dashboard');
+      setLoading(false);
+      return;
+    }
+
     try {
       const res = await API.post('/auth/login', {
         phone_number: formData.phone_number.trim(),
